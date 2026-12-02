@@ -1,0 +1,15 @@
+{
+  "name": "sandscale",
+  "description": "The Sandscale plugin for Claude Code: sandboxes, Vault and the Sandscale MCP server.",
+  "owner": {
+    "name": "Sandscale, Inc.",
+    "email": "support@sandscale.dev"
+  },
+  "plugins": [
+    {
+      "name": "sandscale",
+      "source": "./",
+      "description": "Run builds, tests, installs and untrusted code in isolated Sandscale microVMs instead of on your machine, with secrets kept in Sandscale Vault."
+    }
+  ]
+}
