@@ -9,7 +9,7 @@ description: Try several approaches at once by forking a prepared Sandscale sand
 
 - Two or more candidate fixes, versions or settings should be compared on the same starting point.
 - Setup (install, build, seed data) is slow and should be done once.
-- For one approach, use `run-tests-in-sandbox` instead.
+- For one approach, use the sandscale:run-tests-in-sandbox skill instead.
 
 ## What it costs
 
@@ -17,13 +17,13 @@ Every child is a sandbox of its own and counts awake vCPU-hours while it runs: a
 
 ## Steps
 
-1. Prepare one sandbox (see `run-tests-in-sandbox`): create it, upload the project, install, and run the baseline command once so you know it works.
+1. Prepare one sandbox (see the sandscale:run-tests-in-sandbox skill): create it, upload the project, install, and run the baseline command once so you know it works.
 2. Check the room with `sandscale_capabilities`: boxes running now and the plan's maximum. Pick a child count that fits.
 3. Fork with `sandscale_call`, operation `sandbox_instances_fork`, args `{ "id": "<parent id>", "count": <children> }`. If the parent was started with Vault values, pass the same `vault_env` entries again in the args; children do not get them otherwise. The parent pauses for about a second while it is copied.
 4. Read the fork with `sandscale_read`, operation `sandbox_forks_get`, args `{ "forkId": "<fork id>" }`, until every child has an id and is running. (On servers without `sandscale_read`, use `sandscale_call` for this read.)
 5. In each child, apply one change with `sandbox_upload_file` or `sandbox_run`, then run the same test command. Keep a short table: child id, change, exit code, failed tests.
 6. Report which approach passed, with the diff of that change only, and recommend one.
-7. Stop every child with `sandbox_stop`, and the parent unless the user wants to keep it. If the user wants the change kept, write it back to their project or open a pull request with `use-git-connection`.
+7. Stop every child with `sandbox_stop`, and the parent unless the user wants to keep it. If the user wants the change kept, write it back to their project or open a pull request with the sandscale:use-git-connection skill.
 
 ## When something is refused
 

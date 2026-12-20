@@ -1,7 +1,7 @@
 {
   "name": "sandscale",
   "displayName": "Sandscale",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Run builds, tests, installs and untrusted code in isolated Sandscale microVMs instead of on your machine, with secrets kept in Sandscale Vault.",
   "author": {
     "name": "Sandscale, Inc.",
@@ -11,10 +11,29 @@
   "homepage": "https://sandscale.dev/docs/guides/connect-claude-chatgpt",
   "repository": "https://github.com/sandscale/claude-plugin",
   "license": "MIT",
-  "keywords": ["sandbox", "microvm", "firecracker", "testing", "ci", "secrets", "vault"],
+  "keywords": [
+    "sandbox",
+    "microvm",
+    "firecracker",
+    "testing",
+    "ci",
+    "secrets",
+    "vault",
+    "mcp",
+    "cloud",
+    "build",
+    "test"
+  ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://sandscale.dev/docs/guides/connect-claude-chatgpt",
   "supportUrl": "https://sandscale.dev/support",
-  "privacyPolicyUrl": "https://sandscale.dev/legal/privacy",
-  "termsOfServiceUrl": "https://sandscale.dev/legal/terms"
+  "privacyPolicyUrl": "https://sandscale.dev/privacy",
+  "termsOfServiceUrl": "https://sandscale.dev/terms",
+  "network": {
+    "hosts": [
+      "mcp.sandscale.dev",
+      "auth.sandscale.dev",
+      "api.sandscale.dev"
+    ]
+  }
 }

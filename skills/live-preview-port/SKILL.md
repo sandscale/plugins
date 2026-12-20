@@ -17,7 +17,7 @@ The sandbox counts awake vCPU-hours for as long as the server runs (a 2 vCPU san
 
 ## Steps
 
-1. Create the sandbox, upload the project and install (see `run-tests-in-sandbox` and `install-deps-safely`).
+1. Create the sandbox, upload the project and install (see the sandscale:run-tests-in-sandbox skill and the sandscale:install-deps-safely skill).
 2. Start the server in the background with `sandbox_process` action `start` and a command that listens on a port, for example `npm run dev -- --host 0.0.0.0 --port 3000` or `python -m http.server 8000`. Keep the `process_id`.
 3. Wait until it listens: `sandbox_output` view `port` with `sandbox_id` and `port` (on servers without that view: `sandbox_process` action `wait_port`). If it does not listen, read the log with `sandbox_output` view `logs` and the `process_id` (or `sandbox_process` action `logs`).
 4. Expose the port with `sandscale_call`, operation `sandbox_port_expose`, args `{ "id": "<sandbox id>", "port": <port>, "ttl_seconds": 3600 }`. It is reachable by this user only.
