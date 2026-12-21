@@ -37,6 +37,7 @@ For more parallelism than one sandbox gives while keeping one install, fork the 
 3. Follow it with `sandscale_read`, operation `sandbox_batches_get`, args `{ "batchID": "<batch id>" }` (on servers without `sandscale_read`, use `sandscale_call`), until every start is `started` or `failed`. Some starts may wait in the start queue for a few seconds.
 4. Run each sandbox's work with `sandbox_run` (or `sandbox_upload_file` first), collect the results, and stop every sandbox with `sandbox_stop`. Check with `sandbox_list` that none of the batch is still running.
 
+
 ## When something is refused
 
 `concurrency_limit`, `fair_share_limit` or `cell_at_capacity` mean the rest wait in the queue; `spend_cap_reached` means a spend cap stopped new boxes. Tell the user; do not resubmit the batch.

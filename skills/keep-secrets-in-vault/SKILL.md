@@ -18,7 +18,7 @@ Storing a secret costs no plan hours. Vault limits per plan: Free 1 store and up
 ## Steps
 
 1. If the user starts to paste a secret into the chat, ask them not to and use the steps below instead. Never print, echo or log a secret's value.
-2. Call `vault_secret_request` with a `path` that names the secret (for example `myapp/openai`), the `key` if it is not `value`, and a short `purpose` the user will see.
+2. To see which secrets exist, `vault_list_secrets` (`mount`, `path`): names only. To ask for one, call `vault_secret_request` with a `path` that names the secret (for example `myapp/openai`), the `key` if it is not `value`, and a short `purpose` the user will see.
    - `stored`: the secret already exists; use it.
    - `pending`: give the user the link from the answer and ask them to paste the value on that Sandscale page (not in the chat). The link works once, for 10 minutes. Then call `vault_secret_request` again with the same path; it answers `stored` with the version.
 3. Start the sandbox with `sandbox_create` and one `vault_env` entry per secret: `name` is the environment variable the program reads, `path` is the mount, then `data`, then the secret's path (for the example, `secret/data/myapp/openai`), and `field` is the key (`value` by default). The answer to `vault_secret_request` names this entry.

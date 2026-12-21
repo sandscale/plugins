@@ -2,7 +2,7 @@
 
 ![Sandscale](assets/icon.png)
 
-Sandscale gives Claude a machine of its own. This plugin connects Claude to the Sandscale MCP server at `https://mcp.sandscale.dev/mcp` and adds skills that show Claude when and how to use it: run a project's tests in a fresh microVM, fork a sandbox to try several fixes at once, install dependencies through the organization's package registry presets, keep API keys in Sandscale Vault, push a branch through the organization's GitHub connection, check a server running in a sandbox, run batches of shards or sandboxes, build, drive a browser or a desktop, run long jobs, snapshot a sandbox and work in a workspace that keeps its disk.
+Sandscale gives Claude a machine of its own. This plugin connects Claude to the Sandscale MCP server at `https://mcp.sandscale.dev/mcp` and adds skills that show Claude when and how to use it: run a project's tests in a fresh microVM, fork a sandbox to try several fixes at once, install dependencies through the organization's package registry presets, keep API keys in Sandscale Vault, push a branch through the organization's GitHub connection, check a server running in a sandbox, run batches of shards or sandboxes, build, drive a browser or a desktop, run long jobs, keep files in object storage, choose a region, snapshot a sandbox and work in a workspace that keeps its disk.
 
 Every sandbox is a Firecracker microVM. It starts with no network unless you choose one, and its disk is deleted when it is stopped.
 
@@ -17,7 +17,8 @@ Every sandbox is a Firecracker microVM. It starts with no network unless you cho
 On claude.ai and in Cowork, add Sandscale from the plugin directory, then connect the Sandscale connector on the plugin's page. In Claude Code:
 
 ```
-/plugin install sandscale --marketplace sandscale/claude-plugin
+/plugin marketplace add sandscale/plugins
+/plugin install sandscale@sandscale
 ```
 
 Then run `/mcp` and choose Sandscale to sign in.
@@ -48,6 +49,7 @@ Commands, in Claude Code and Cowork:
 | `/sandscale:run` | Runs a command or a script in a fresh sandbox and reports the result. |
 | `/sandscale:shell` | Opens a shell in a sandbox that keeps its state between commands. |
 | `/sandscale:status` | Shows your plan, hours left and the sandboxes running now. |
+| `/sandscale:stop-all` | Lists every running sandbox and stops them all once you agree. |
 | `/sandscale:test` | Runs the current project's tests in a new sandbox. |
 | `/sandscale:try` | Forks a sandbox to try several approaches at once. |
 
@@ -64,7 +66,10 @@ Commands, in Claude Code and Cowork:
 | `keep-secrets-in-vault` | Asks you for a secret on a Sandscale page and gives it to a sandbox by reference. |
 | `live-preview-port` | Runs a server in a sandbox, exposes its port to you only and checks what it serves. |
 | `long-runs` | Runs long jobs in the background and follows their output. |
+| `object-storage` | Lists and creates object storage buckets and gets a box its keys without the keys passing through the chat. |
+| `regions` | Chooses the region (us1 by default, eu1 in Europe) and says what eu1 does not offer. |
 | `run-tests-in-sandbox` | Uploads the project, installs, runs the tests (as shards for a slow suite), reads the failures, stops the sandbox. |
+| `sandbox-basics` | The everyday mechanics of a sandbox: templates, files, output views, disk, time and the inbox. |
 | `snapshots` | Saves a prepared sandbox as a snapshot to start from again, or forks it into copies. |
 | `untrusted-code` | Runs downloaded or generated code in a sandbox with no network unless it needs one. |
 | `use-git-connection` | Grants a sandbox one repository through your GitHub connection and opens a pull request. |
@@ -88,7 +93,7 @@ Turn them all off with `SANDSCALE_HOOKS=off` (for example in the `env` of your C
 
 This plugin contains Markdown, JSON and one POSIX `sh` script. The script runs only as the three hooks above. It calls only the local `sandscale` CLI, and only when that CLI is installed and signed in; it sends nothing anywhere else and never blocks a command. It keeps a small state folder on your computer (a signed-in marker and, per session, the notes already given; session files older than 7 days are removed). Turn it off with `SANDSCALE_HOOKS=off`.
 
-When Claude calls a Sandscale tool, the request goes to `mcp.sandscale.dev` and runs as you, with your plan and permissions. The files and commands Claude sends are those you ask it to run; they go to your own sandboxes in Sandscale's United States region. Sandscale records each tool call in your organization's audit log (the tool, region, outcome and app, never the arguments). Secret values are typed by you on a Sandscale page and are never returned to Claude. Sandscale does not use your data to train AI models.
+When Claude calls a Sandscale tool, the request goes to `mcp.sandscale.dev` and runs as you, with your plan and permissions. The files and commands Claude sends are those you ask it to run; they go to your own sandboxes in the region you choose (the United States by default). Sandscale records each tool call in your organization's audit log (the tool, region, outcome and app, never the arguments). Secret values are typed by you on a Sandscale page and are never returned to Claude. Sandscale does not use your data to train AI models.
 
 - Privacy notice: https://sandscale.dev/privacy
 - Terms of service: https://sandscale.dev/terms

@@ -1,6 +1,6 @@
 ---
 name: untrusted-code
-description: Use before running code you did not write or cannot vouch for: downloaded scripts (curl | sh), install scripts, generated code, packages from unknown sources, reproductions from issues. Runs it in an isolated Sandscale box.
+description: 'Use before running code you did not write or cannot vouch for: downloaded scripts (curl | sh), install scripts, generated code, packages from unknown sources, reproductions from issues. Runs it in an isolated Sandscale box.'
 ---
 
 # Untrusted or generated code in a Sandscale box

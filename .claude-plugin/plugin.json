@@ -9,7 +9,7 @@
     "url": "https://sandscale.dev"
   },
   "homepage": "https://sandscale.dev/docs/guides/connect-claude-chatgpt",
-  "repository": "https://github.com/sandscale/claude-plugin",
+  "repository": "https://github.com/sandscale/plugins",
   "license": "MIT",
   "keywords": [
     "sandbox",

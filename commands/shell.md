@@ -1,6 +1,6 @@
 ---
 description: Open a shell in a Sandscale box that keeps its state between commands
-argument-hint: [template]
+argument-hint: '[template]'
 ---
 
 Open a shell session in a Sandscale box. Template, if given: $ARGUMENTS (otherwise `builtin:base`).
