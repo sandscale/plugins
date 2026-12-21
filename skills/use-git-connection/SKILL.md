@@ -17,7 +17,7 @@ The sandbox counts awake vCPU-hours while it runs; the grant, push and pull requ
 
 ## Before you start
 
-It works only when the organization has a GitHub App connection with git in sandboxes turned on, and the repository is bound in the Directory to a project the user is a member of. If a step is refused, tell the user which condition is missing; an administrator sets it up in the Sandscale console.
+It works only when the organization has connected a source (a GitHub App connection with git in sandboxes turned on) and the repository is bound in the Directory to a project the user is a member of. Check first with `sandscale_read` and `operation: sandbox_sources_list`. Nothing listed: the connection is not set up yet. Say so, and bring the project in with `sandbox_upload_folder` and the result back with `sandbox_download_file` instead; an administrator connects a source in the Sandscale console.
 
 ## Steps
 
