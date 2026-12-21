@@ -282,7 +282,7 @@ END {
     [ "$made/$ended" = "$(cat "$last" 2>/dev/null)" ] && exit 0
     mkdir -p "$data/sessions" 2>/dev/null && printf '%s' "$made/$ended" >"$last" 2>/dev/null
   fi
-  printf '{"systemMessage":"Sandscale: this session started %s sandboxes and stopped %s. If one is still running, /sandscale:cleanup stops it."}\n' "$made" "$ended"
+  printf '{"systemMessage":"Sandscale: sandboxes this session: %s started, %s stopped. If one is still running, /sandscale:cleanup stops it."}\n' "$made" "$ended"
   ;;
 esac
 exit 0
