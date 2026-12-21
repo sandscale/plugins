@@ -10,7 +10,7 @@
       "name": "sandscale",
       "source": "./",
       "description": "Run builds, tests, installs and untrusted code in isolated Sandscale microVMs instead of on your machine, with secrets kept in Sandscale Vault.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
