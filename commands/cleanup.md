@@ -6,4 +6,4 @@ List running sandboxes with `sandbox_list`. Stop with `sandbox_stop` each one yo
 
 A refusal or an approval waiting for the person: report it as it is (`sandscale_approval_status` with its `approval_id`). An agent may stop only the sandboxes it may reach; the server decides.
 
-Report which sandboxes were stopped and which are still running. Workspaces and workstations keep their disks and are not stopped by this command.
+Report which sandboxes were stopped and which are still running. For every running box, not only yours, use /sandscale:stop-all. Workspaces and workstations keep their disks and are not stopped by this command.

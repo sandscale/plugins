@@ -1,6 +1,6 @@
 ---
 name: long-runs
-description: Use for jobs that run longer than a few minutes or must keep running: long builds, training, servers, crawlers, watch processes. Runs them in the background in a Sandscale box and follows them.
+description: 'Use for jobs that run longer than a few minutes or must keep running: long builds, training, servers, crawlers, watch processes. Runs them in the background in a Sandscale box and follows them.'
 ---
 
 # Long runs in the background

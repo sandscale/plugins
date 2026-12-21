@@ -1,7 +1,7 @@
 {
   "name": "sandscale",
   "displayName": "Sandscale",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Run builds, tests, installs and untrusted code in isolated Sandscale microVMs instead of on your machine, with secrets kept in Sandscale Vault.",
   "author": {
     "name": "Sandscale, Inc.",
@@ -9,7 +9,7 @@
     "url": "https://sandscale.dev"
   },
   "homepage": "https://sandscale.dev/docs/guides/connect-claude-chatgpt",
-  "repository": "https://github.com/sandscale/claude-plugin",
+  "repository": "https://github.com/sandscale/plugins",
   "license": "MIT",
   "keywords": [
     "sandbox",
