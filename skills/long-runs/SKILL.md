@@ -12,3 +12,7 @@ description: 'Use for jobs that run longer than a few minutes or must keep runni
 5. Stop a process with `sandbox_process` and `action: kill`; stop the box with `sandbox_stop` when the job is done.
 
 `sandscale_inbox` lists boxes ending within the hour and the ones that ended.
+
+## In a workspace
+
+`workspace_exec` also runs a command that a tool call would cut off: it waits up to `wait_sec`, then answers a `run_id` while the command still runs. Call `workspace_exec` again with that `run_id` to wait more. `sandscale_call` with `workspace_run_output` (`run_id`, `view`: `tail`, `head`, `range`, `search`, `errors`) reads its output, also while it runs; `workspace_run_stop` ends it. Only the workspace's owner can read or stop a run.

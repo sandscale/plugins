@@ -61,6 +61,7 @@ Commands, in Claude Code and Cowork:
 | - | - |
 | `batch-runs` | Runs up to 64 commands in one sandbox or up to 500 sandboxes, and collects the results. |
 | `browser` | Drives a headless browser in a sandbox with Playwright. |
+| `build-hosts` | Leases a build host, runs commands in it in the background and reads the output. |
 | `builds` | Runs full builds, installs and Docker in a sandbox sized for them. |
 | `desktop` | Uses a Sandscale workstation, a full desktop the agent clicks and types in. |
 | `fork-and-try` | Forks a prepared sandbox into children and compares one change per child. |
@@ -69,7 +70,7 @@ Commands, in Claude Code and Cowork:
 | `live-preview-port` | Runs a server in a sandbox, exposes its port to you only and checks what it serves. |
 | `long-runs` | Runs long jobs in the background and follows their output. |
 | `object-storage` | Lists and creates object storage buckets and gets a box its keys without the keys passing through the chat. |
-| `regions` | Chooses the region (us1 by default, eu1 in Europe) and says what eu1 does not offer. |
+| `regions` | Chooses the region (us1 by default, eu1 in Europe), says how to reach eu1 and what eu1 does not offer. |
 | `run-tests-in-sandbox` | Uploads the project, installs, runs the tests (as shards for a slow suite), reads the failures, stops the sandbox. |
 | `sandbox-basics` | The everyday mechanics of a sandbox: templates, files, output views, disk, time and the inbox. |
 | `snapshots` | Saves a prepared sandbox as a snapshot to start from again, or forks it into copies. |
