@@ -19,8 +19,10 @@ description: 'Use for the everyday mechanics of a Sandscale box: start it with t
 ## Start from a repository
 
 `sandbox_create` takes `repo` and optionally `ref` (branch, tag or commit). The server clones the repository into `/workspace/<name>`; no token enters the box. The built-in templates start warm where boxes are kept ahead; the answer says whether the start was warm or cold.
-`repo` names a repository of one of the organization's connected source connections: `owner/name` for GitHub, the project path for GitLab. A pasted URL is refused and a repository no connection covers answers `repository_not_covered`: do not retry it; `sandscale_read` with `operation: sandbox_sources_list` shows what is connected, and a person adds a connection in the Sandscale console (Sandboxes > Sources). Nothing connected: bring the project in with `sandbox_upload_folder` instead.
+`repo` is `owner/name` (GitLab: the project path) or the https address of a repository on github.com or gitlab.com. A public repository needs no connection; it is cloned read only. A private repository, and pushing, need a source connection that reaches it (`sandscale_read` with `operation: sandbox_sources_list` shows what is connected; a person adds one in the Sandscale console under Sandboxes > Sources, an agent cannot). `repository_not_covered` means the repository is not public and no connection reaches it: do not retry, tell the person. If the console says one-click GitHub connect is not set up, offer a public repository, GitLab with a project token, or uploading the project.
 
 ## Starting with a name, a queue or a pinned image
 
 `sandbox_create` also takes `name` and `labels` (to find the box again), `metadata` (for example a project id), `queue: true` to wait in the start queue for room instead of being refused (with `priority`), `snapshot_id` to start from a snapshot, and `image` pinned by digest. A refusal carries `next`: read it and do what it says; do not retry the same call.
+
+Network choices and refusals: the sandscale:network-access skill. Hours left and activity: the sandscale:compute-usage skill. A refusal code you do not know: the sandscale:when-refused skill.
