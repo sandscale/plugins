@@ -95,7 +95,7 @@ Remove the Sandscale connector in Claude's settings, or disconnect it in the San
 
 ## Links
 
-- Docs: https://sandscale.dev/docs/guides/connect-claude-chatgpt
+- Docs: https://sandscale.dev/docs/agents
 - Pricing: https://sandscale.dev/pricing
 - Privacy notice: https://sandscale.dev/privacy
 - Terms of service: https://sandscale.dev/terms

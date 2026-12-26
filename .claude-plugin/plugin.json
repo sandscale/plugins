@@ -8,7 +8,7 @@
     "email": "support@sandscale.dev",
     "url": "https://sandscale.dev"
   },
-  "homepage": "https://sandscale.dev/docs/guides/connect-claude-chatgpt",
+  "homepage": "https://sandscale.dev/docs/agents",
   "repository": "https://github.com/sandscale/plugins",
   "license": "MIT",
   "keywords": [
@@ -25,7 +25,7 @@
     "test"
   ],
   "icon": "./assets/icon.png",
-  "documentationUrl": "https://sandscale.dev/docs/guides/connect-claude-chatgpt",
+  "documentationUrl": "https://sandscale.dev/docs/agents",
   "supportUrl": "https://sandscale.dev/support",
   "privacyPolicyUrl": "https://sandscale.dev/privacy",
   "termsOfServiceUrl": "https://sandscale.dev/terms",
